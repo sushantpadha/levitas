@@ -54,6 +54,7 @@ WiFiClient client;
 
 void setup() {
   Serial.begin(115200);
+  while (!Serial) {}
   // setup wifi
   WiFi.mode(WIFI_STA);
   WiFi.setHostname(hostname);
@@ -86,11 +87,11 @@ void loop() {
     delay(dataPollingTimeout);
   }
 
-  // ************************************************
+  // ***************************************************************************
   // Client is the smartphone that provides response as JSON msg (like a server)
   // rpi Pico is the server that reads the response (like a client)
   // but due to library conventions we are using the opposite terminology
-  // ************************************************
+  // ***************************************************************************
 
   // read client response
   String response = client.readStringUntil('\n');
